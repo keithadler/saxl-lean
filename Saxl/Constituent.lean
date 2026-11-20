@@ -148,7 +148,7 @@ noncomputable def boxTensor (ρ : Representation ℂ G V) (A : Representation �
 
 theorem boxTensor_tmul (ρ : Representation ℂ G V) (A : Representation ℂ H U) (p : G × H)
     (x : V) (z : U) : boxTensor ρ A p (x ⊗ₜ z) = ρ p.1 x ⊗ₜ A p.2 z := by
-  simp only [boxTensor, tprod_apply, TensorProduct.map_tmul]
+  simp only [boxTensor, Representation.tprod_apply, TensorProduct.map_tmul]
   rfl
 
 /-- An intertwiner `σ → A` of `H`-representations gives `ρ ⊠ σ → ρ ⊠ A`. -/

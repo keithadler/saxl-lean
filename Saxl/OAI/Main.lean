@@ -3,6 +3,9 @@ Vendored verbatim (up to the namespace rename `OAI.Saxl` → `OAI.SaxlOAI` and i
 https://github.com/openai/math, commit adc7f1241b42e322a6451854ab7e4b4c146bf78a,
 file lean/OAI/RepresentationTheory/Saxl/Main.lean.  Copyright OpenAI, Apache License 2.0 (see
 Saxl/OAI/LICENSE).  NOT written for this repository: see README "Provenance".
+
+One edit for Lean 4.36 / Mathlib v4.36.0, where the original no longer builds (upstream is unchanged):
+the `Nat.strong_induction_on` case in `full_cyclic_support` is named `ind`, no longer `h`.
 -/
 import Saxl.OAI.StripReduction
 
@@ -65,7 +68,7 @@ theorem full_cyclic_support (m : ℕ) (hm : 1 ≤ m) (μ : YoungDiagram)
     (t : Tableau (staircase m).card μ) :
     ∃ F : Representation.IntertwiningMap (spechtRep t) (staircaseCyclic m).toRepresentation, F ≠ 0 := by
   induction m using Nat.strong_induction_on generalizing μ with
-  | h m ih =>
+  | ind m ih =>
     have hμ : μ.card = (staircase m).card := by
       simpa only [Fintype.card_fin,Fintype.card_coe] using (Fintype.card_congr t).symm
     by_cases hd : Dominates (staircase m) μ

@@ -5,7 +5,7 @@ package SaxlLean where
   leanOptions := #[⟨`autoImplicit, false⟩]
 
 require mathlib from git
-  "https://github.com/leanprover-community/mathlib4.git" @ "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  "https://github.com/leanprover-community/mathlib4.git" @ "v4.36.0"
 
 @[default_target]
 lean_lib Saxl

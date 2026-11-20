@@ -86,7 +86,7 @@ Roughly 6,900 lines of Lean and 430 theorems.
 |---|---|---|
 | `Saxl/Statement.lean` | OpenAI (challenge file, verbatim) | the definitions and the `sorry`ed target |
 | `Saxl/*.lean` except `OAI/`, `Complete` | this repository (Keith Adler with Claude) | everything in the ✅ rows above marked with a file name: Specht modules, James's theorem, Pieri, sectors, Young's rule, Prop 3.2, strip reduction, Prop 4.2 parts 1–3, Theorem 3.1 for `m ≤ 4`, the classification of irreducibles, constituent extraction |
-| `Saxl/OAI/*.lean` | **OpenAI** (vendored from `openai/math` commit `adc7f12`, Apache-2.0, namespace renamed) | OpenAI's complete proof; used only to close the full statement |
+| `Saxl/OAI/*.lean` | **OpenAI** (vendored from `openai/math` commit `adc7f12`, Apache-2.0, namespace renamed; three proof-script edits for Lean/Mathlib v4.36.0 (two in `PathContraction.lean`, one in `Main.lean`), each listed in its file's header) | OpenAI's complete proof; used only to close the full statement |
 | `Saxl/Complete.lean` | this repository | a one-line bridge: OpenAI's theorem is definitionally the challenge statement |
 | `contrib/*.lean` | this repository | generalised versions submitted to Mathlib |
 
@@ -118,7 +118,11 @@ Specht modules themselves are not in Mathlib; `contrib/MATHLIB-PR.md` tracks the
 
 ## Toolchain and building
 
-* Lean `v4.35.0` and Mathlib `v4.35.0` (commit `56a005855ea17e0b0958f73ec801ae140b0a1679`). Until 2026-10-24 this repository
+* Lean `v4.36.0` and Mathlib `v4.36.0` (commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) since 2026-11-20. The move from
+  `v4.35.0` needed four proof-script edits and no statement change: `tprod_apply` is now ambiguous with a new root
+  lemma about infinite products, so `Saxl/Constituent.lean` names `Representation.tprod_apply`; the two in
+  `Saxl/OAI/PathContraction.lean` and the one in `Saxl/OAI/Main.lean`, each listed in its file's header.
+* From 2026-10-24: Lean `v4.35.0` and Mathlib `v4.35.0` (commit `56a005855ea17e0b0958f73ec801ae140b0a1679`). Until then this repository
   used Lean `v4.34.1` and Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`, the exact pins used by `openai/math`. It no
   longer does: the statement here is checked against a newer Mathlib than OpenAI's. Four proofs needed a one-word change
   (`map_zero` named as `LinearEquiv.map_zero`, because Lean could no longer find it within its search limit); no

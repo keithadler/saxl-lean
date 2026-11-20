@@ -3,6 +3,11 @@ Vendored verbatim (up to the namespace rename `OAI.Saxl` → `OAI.SaxlOAI` and i
 https://github.com/openai/math, commit adc7f1241b42e322a6451854ab7e4b4c146bf78a,
 file lean/OAI/RepresentationTheory/Saxl/PathContraction.lean.  Copyright OpenAI, Apache License 2.0 (see
 Saxl/OAI/LICENSE).  NOT written for this repository: see README "Provenance".
+
+Two edits for Mathlib v4.36.0, where the original no longer builds (upstream is unchanged and still on
+Lean 4.34.1): `MultilinearMap ℂ` is now spelled `MultilinearMap (RingHom.id ℂ)` (Mathlib #42534 made
+`MultilinearMap` semilinear), and `Fin.ext_iff` is dropped from the `norm_num` call in `entry_sum`, where
+it now makes simp loop.  No statement changed.
 -/
 import Saxl.OAI.BandMatrices
 
@@ -50,7 +55,7 @@ def DL (q : ℕ) : Mat →ₗ[ℂ] Mat where
         simp [Band.D, h, Matrix.adjugate_fin_two]
     · simp [Band.D, h]
 
-def chainML (n p : ℕ) : MultilinearMap ℂ (fun _ : Fin n => Mat) Mat :=
+def chainML (n p : ℕ) : MultilinearMap (RingHom.id ℂ) (fun _ : Fin n => Mat) Mat :=
   (MultilinearMap.mkPiAlgebraFin ℂ n Mat).compLinearMap (fun i => DL (p + i.val))
 
 lemma chainML_apply (n p : ℕ) (X : Fin n → Mat) :
@@ -60,7 +65,7 @@ lemma entry_sum (X : Mat) :
     (∑ a : Letter, X (parts a).1 (parts a).2 • entry a) = X := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [Fin.sum_univ_succ, parts, entry, Matrix.single, finProdFinEquiv, Fin.divNat, Fin.modNat, Fin.ext_iff]
+    norm_num [Fin.sum_univ_succ, parts, entry, Matrix.single, finProdFinEquiv, Fin.divNat, Fin.modNat]
 
 lemma chain_expand (n p : ℕ) (X : Fin n → Mat) :
     chainML n p X = ∑ w : Fin n → Letter, pureWord X w •
